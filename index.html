@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Personal Dashboard — Tasks &amp; Progress</title>
+  <meta name="description" content="A clean, modern personal dashboard with a working task list, completion controls, category filters, and live progress tracking." />
+  <meta name="theme-color" content="#f6f7f9" id="theme-color-meta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dashboard" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-bar-heading">
+        <h1 id="greeting">Personal Dashboard</h1>
+        <p id="current-date" class="subtitle"></p>
+      </div>
+      <div class="top-bar-actions">
+        <button id="install-app-btn" type="button" class="btn btn-primary btn-sm hidden" title="Install as an app on your device">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="M7 10l5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          <span>Install App</span>
+        </button>
+        <button id="theme-toggle" type="button" class="btn btn-ghost" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg id="theme-icon-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Theme</span>
+        </button>
+        <button id="reset-demo-btn" type="button" class="btn btn-ghost" title="Restore sample tasks">Reset Demo</button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Summary & Progress Column -->
+      <aside class="sidebar-col" aria-label="Progress and summary">
+        <section class="card progress-card" aria-labelledby="progress-heading">
+          <div class="card-header">
+            <h2 id="progress-heading">Daily Progress</h2>
+            <span id="progress-status-text" class="status-label">In progress</span>
+          </div>
+
+          <div class="ring-layout">
+            <div class="progress-ring-wrap" role="progressbar" id="progress-ring-container" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Overall task completion">
+              <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-fill" id="progress-ring-circle" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="ring-center">
+                <span id="progress-percent" class="ring-percent tabular">0%</span>
+                <span class="ring-caption">complete</span>
+              </div>
+            </div>
+
+            <div class="progress-details">
+              <p id="progress-summary" class="progress-summary">0 of 0 tasks completed</p>
+              <p id="progress-message" class="muted small">Add a task to start tracking progress.</p>
+              <div class="linear-progress-track" aria-hidden="true">
+                <div class="linear-progress-fill" id="linear-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric">
+              <span class="metric-label">Total</span>
+              <span id="metric-total" class="metric-value tabular">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Completed</span>
+              <span id="metric-completed" class="metric-value metric-success tabular">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Remaining</span>
+              <span id="metric-remaining" class="metric-value tabular">0</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="categories-heading">
+          <div class="card-header">
+            <h2 id="categories-heading">Categories</h2>
+            <button id="clear-category-btn" type="button" class="link-btn hidden">Show all</button>
+          </div>
+          <div id="category-breakdown" class="category-list"></div>
+        </section>
+
+        <section class="card" aria-labelledby="notes-heading">
+          <div class="card-header">
+            <h2 id="notes-heading">Quick Notes</h2>
+            <span id="notes-status" class="muted xs">Saved locally</span>
+          </div>
+          <textarea
+            id="quick-notes"
+            class="notes-textarea"
+            rows="4"
+            placeholder="Jot down focus reminders, priorities, or ideas for today..."
+            aria-label="Quick notes"
+          ></textarea>
+        </section>
+      </aside>
+
+      <!-- Task List Column -->
+      <section class="card tasks-card" aria-labelledby="tasks-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="tasks-heading">Tasks</h2>
+            <p class="muted small" id="tasks-subtitle">Manage your day and mark items complete.</p>
+          </div>
+          <div class="header-actions">
+            <button id="complete-visible-btn" type="button" class="btn btn-secondary btn-sm">Complete all</button>
+            <button id="clear-completed-btn" type="button" class="btn btn-ghost btn-sm">Clear done</button>
+          </div>
+        </div>
+
+        <form id="add-task-form" class="add-form" novalidate>
+          <div class="add-input-row">
+            <label for="new-task-title" class="sr-only">Task title</label>
+            <input
+              id="new-task-title"
+              type="text"
+              class="input"
+              placeholder="Add a new task..."
+              maxlength="140"
+              autocomplete="off"
+              required
+            />
+            <button id="add-task-btn" type="submit" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              <span>Add</span>
+            </button>
+          </div>
+          <div class="add-meta-row">
+            <label class="meta-field">
+              <span class="meta-label">Category</span>
+              <select id="new-task-category" class="select">
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Health">Health</option>
+                <option value="Learning">Learning</option>
+              </select>
+            </label>
+            <label class="meta-field">
+              <span class="meta-label">Priority</span>
+              <select id="new-task-priority" class="select">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label class="meta-field">
+              <span class="meta-label">Due</span>
+              <select id="new-task-due" class="select">
+                <option value="Today" selected>Today</option>
+                <option value="Tomorrow">Tomorrow</option>
+                <option value="This week">This week</option>
+                <option value="Later">Later</option>
+              </select>
+            </label>
+          </div>
+          <p id="form-error" class="form-error hidden" role="alert"></p>
+        </form>
+
+        <div class="controls-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter tasks by status">
+            <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true" id="filter-all">
+              All <span class="tab-count tabular" id="count-all">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="active" role="tab" aria-selected="false" id="filter-active">
+              Active <span class="tab-count tabular" id="count-active">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-filter="completed" role="tab" aria-selected="false" id="filter-completed">
+              Completed <span class="tab-count tabular" id="count-completed">0</span>
+            </button>
+          </div>
+
+          <div class="search-sort-group">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <label for="search-input" class="sr-only">Search tasks</label>
+              <input id="search-input" type="search" class="input input-sm search-input" placeholder="Search tasks..." />
+            </div>
+            <label for="sort-select" class="sr-only">Sort tasks</label>
+            <select id="sort-select" class="select select-sm">
+              <option value="default">Sort: Manual</option>
+              <option value="priority">Sort: Priority</option>
+              <option value="status">Sort: Status</option>
+              <option value="name">Sort: A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <div id="empty-state" class="empty-state hidden">
+          <p id="empty-title" class="empty-title">No tasks match your filter</p>
+          <p id="empty-subtitle" class="muted small">Try clearing your search or add a new task above.</p>
+          <button id="empty-action-btn" type="button" class="btn btn-secondary btn-sm hidden">Clear filters</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="ios-install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="ios-modal-title">Install on iPhone / iPad</h2>
+        <button id="ios-modal-close" type="button" class="icon-action-btn" aria-label="Close instructions">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <ol class="modal-steps">
+        <li>Tap the <strong>Share</strong> button at the bottom of Safari.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong> in the top right — it will launch full-screen like a native app.</li>
+      </ol>
+      <button id="ios-modal-done" type="button" class="btn btn-primary modal-action">Got it</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+    <button id="toast-undo-btn" type="button" class="toast-undo hidden">Undo</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
