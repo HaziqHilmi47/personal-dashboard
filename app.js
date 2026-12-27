@@ -528,7 +528,7 @@
     }
 
     // Strip priority tags that were purely modifiers at ends
-    s = s.replace(/\s*\b(urgent|penting banget|penting sangat|high priority|low priority|priority tinggi|priority rendah|sangat penting|asap)\b\s*/gi, ' ');
+    s = s.replace(/\s*\b(urgent|penting banget|penting sangat|high priority|low priority|priority tinggi|priority rendah|sangat penting|asap)\b\s*/gi, ' ').trim();
     s = s.replace(/^(?:untuk|to|pasal|about)\s+/i, '');
     s = s.replace(/\s{2,}/g, ' ').replace(/^[,.:;\-\s]+|[,.:;\-\s]+$/g, '').trim();
 
