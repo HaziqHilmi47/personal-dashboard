@@ -1,27 +1,16 @@
-# Personal Dashboard (PWA)
+# Personal Dashboard (Voice AI PWA)
 
-A clean, modern, installable Progressive Web App (PWA) built with HTML, CSS, and vanilla JavaScript — zero build steps, zero dependencies.
+A clean, modern, installable Progressive Web App (PWA) with Voice AI task creation, live progress tracking, quick notes, and offline support — zero build steps, zero hardcoded demo data.
 
-## Features
+## Highlights
 
-- **Installable Phone App (PWA)**: Includes `manifest.json`, offline service worker (`sw.js`), crisp app icons (`192x192`, `512x512`, maskable, and iOS `apple-touch-icon`), safe-area insets for notched phones, and an automatic **Install App** button.
-- **Offline Ready**: Works without an internet connection after the first visit; tasks and notes save to `localStorage`.
-- **Live Progress Indicator**: Animated circular progress ring, linear progress bar, and real-time counters (`Total`, `Completed`, `Remaining`).
-- **Working Task List**: Add tasks with category, priority, and due labels; edit inline (edit button or double-click); delete with **Undo** toast recovery; bulk `Complete all` and `Clear done`.
-- **Filtering, Sorting & Notes**: Filter by status (`All`, `Active`, `Completed`), click category bars to filter, search by keyword, sort, auto-saved quick notes, and light/dark theme toggle with matching status bar color.
+- **Voice & AI Task Creator**: Tap the floating **Voice AI** button (or mic icon), speak naturally in **Bahasa Melayu** or **English**, and turn your speech into structured tasks with category, priority, and due date.
+- **Two AI Modes**:
+  - **Built-in Smart Parser (Free & Offline):** Works immediately without any API key, understands Malay, English, and Manglish.
+  - **Optional Gemini AI (BYO Key):** Paste your own Google AI Studio API key in **AI Settings** (stored only in your device's `localStorage`, never committed to GitHub) using `gemini-3.5-flash-lite` or `gemini-3.8-flash`.
+- **Clean Start (No Demo Clutter)**: Launches with an empty task list and empty Quick Notes, paired with an inviting empty state and example voice prompts.
+- **Installable Phone App (PWA)**: Works full-screen on Android and iOS with offline caching (`sw.js`), crisp app icons, safe-area insets, and light/dark status bar syncing.
 
-## How to Install on Your Phone (Zero Coding)
+## Live App
 
-1. Upload this folder (or unzip `personal-dashboard-pwa.zip`) to a free HTTPS host — the fastest option is **Netlify Drop** (`https://app.netlify.com/drop`), or **Vercel** / **GitHub Pages**.
-2. Open the live `https://...` link on your phone:
-   - **Android (Chrome):** Tap **Install App** at the top of the dashboard (or menu `⋮` → **Install app** / **Add to Home screen**).
-   - **iPhone / iPad (Safari):** Tap **Install App** for quick steps, or tap **Share** → **Add to Home Screen** → **Add**.
-
-## Files
-
-- `index.html` — Semantic markup and PWA meta tags
-- `styles.css` — Responsive design system, safe-area padding, and light/dark themes
-- `app.js` — Task logic, progress calculations, filters, persistence, and PWA install/offline setup
-- `manifest.json` — App name, display mode, theme colors, and icon definitions
-- `sw.js` — Service worker for offline caching
-- `icons/` — App icons for Android, iOS, and desktop browsers
+Hosted on GitHub Pages: `https://haziqhilmi47.github.io/personal-dashboard/`
